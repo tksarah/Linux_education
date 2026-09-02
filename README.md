@@ -22,6 +22,8 @@ Linux初学者・専門学校生向けに作成した、ブラウザで体験で
 | プロセス管理  | Linux プロセス管理シミュレータ  | ps、top、nice、renice、jobs、fg、bg、kill        | [linux_ps](https://github.com/tksarah/linux_ps)                       | [Open](https://tksarah.github.io/linux_ps/)            |
 | ネットワーク  | Linux Network Lab   | nmcli、IP・DNS設定、疎通確認、障害切り分け                | [linux_network](https://github.com/tksarah/linux_network)             | [Open](https://tksarah.github.io/linux_network/)       |
 | サーバー構築  | EL9 Apache 初級ラボ     | dnf、systemctl、journalctl、ss、curl、Apache構築 | [linux_server](https://github.com/tksarah/linux_server)               | [Open](https://tksarah.github.io/linux_server/)        |
+| バックアップ   | Linux Backup Lab    | cp、tar、rsync、dd、cron、復元・検証                | [linux_backup](https://github.com/tksarah/linux_backup)               | [Open](https://tksarah.github.io/linux_backup/)        |
+| 障害対応     | Linuxシステム管理・30分トラブルシュート演習 | Apache起動障害、ログ調査、ディスク容量不足への対応                  | [linux_system](https://github.com/tksarah/linux_system)               | Sitesで立ち上げて利用                                          |
 | 実技試験    | Linux 実技試験 PoC      | SSH、ファイル操作、RPM更新、権限管理、自動採点                | [linux_exam_poc](https://github.com/tksarah/linux_exam_poc)           | 個別環境の構築が必要                                             |
 
 > GitHub Pagesが有効になっていない教材では、デモURLが表示されない場合があります。
@@ -54,7 +56,13 @@ Linux初学者・専門学校生向けに作成した、ブラウザで体験で
 7. Apache Webサーバー構築
    linux_server
         ↓
-8. 総合実技試験
+8. バックアップ運用
+   linux_backup
+        ↓
+9. システム管理トラブルシュート
+   linux_system
+        ↓
+10. 総合実技試験
    linux_exam_poc
 ```
 
@@ -503,7 +511,118 @@ Enterprise Linux 9系の環境を想定し、Apache Webサーバーのインス�
 
 ---
 
-## 9. Linux 実技試験 PoC
+## 9. Linux Backup Lab
+
+**Repository**
+
+* [tksarah/linux_backup](https://github.com/tksarah/linux_backup)
+
+**Demo**
+
+* [https://tksarah.github.io/linux_backup/](https://tksarah.github.io/linux_backup/)
+
+Rocky Linux 9を想定し、Linux初学者がバックアップの作成、復元、同期、自動化をブラウザ内の仮想CLIで練習する教材です。
+
+操作対象は仮想ファイルシステムに限定され、実際のPCやファイルへ影響を与えずに、バックアップの手順と検証方法を学べます。
+
+### 主な学習テーマ
+
+* ファイルとディレクトリのコピー
+* 属性を保持したバックアップ
+* gzip圧縮アーカイブの作成と復元
+* 差分同期と`--delete`の安全な利用
+* ファイルイメージと仮想ディスクの複製
+* ハッシュによる整合性確認
+* cronによるバックアップの自動化
+* ログとデータ比較による実行結果の検証
+
+### 主な対応コマンド
+
+* `cp`
+* `tar`
+* `rsync`
+* `dd`
+* `sha256sum`
+* `diff`
+* `systemctl`
+* `chmod`
+* `crontab`
+
+### 主な演習
+
+1. `cp`によるファイル、ディレクトリ、属性を保持したコピー
+2. `tar`による圧縮アーカイブの作成、内容確認、復元
+3. `rsync`による初回バックアップと差分同期
+4. `dd`によるイメージの複製とハッシュ検証
+5. `cron`による定期バックアップと実行ログの確認
+
+各演習は「調査 → 操作 → 検証」の順で進み、作成したバックアップが復元可能な状態かを確認します。
+
+### 想定する利用場面
+
+* Linuxバックアップの導入授業
+* コピー、アーカイブ、同期方法の比較
+* 復元と整合性確認の練習
+* 定期バックアップの設定演習
+* 実機演習前の安全な事前練習
+
+---
+
+## 10. Linuxシステム管理・30分トラブルシュート演習
+
+**Repository**
+
+* [tksarah/linux_system](https://github.com/tksarah/linux_system)
+
+Linux初心者が、AlmaLinux 9系を模したブラウザ内の仮想端末で、システム障害の調査から復旧確認までを約30分で練習する教材です。
+
+「状態 → ログ → 原因 → 修正 → 再確認」というトラブルシューティングの基本手順に沿って、Apacheの起動障害とディスク容量不足へ対応します。
+
+利用時はSitesへ配備し、授業用のアクセスコードと署名鍵を環境変数として設定します。カタログには固定の公開デモURLを掲載しません。
+
+### 主な学習テーマ
+
+* サービス状態の確認
+* systemdログからの原因調査
+* Apache設定ファイルの構文確認と修正
+* サービスの再起動と復旧確認
+* ファイルシステム使用量の確認
+* 大容量ディレクトリとファイルの絞り込み
+* 不要な古いログの削除
+* 修正前後を同じコマンドで比較する検証方法
+
+### 主な対応コマンド
+
+* `systemctl status httpd`
+* `systemctl restart httpd`
+* `journalctl -u httpd`
+* `journalctl -xe`
+* `httpd -t`
+* `cat`
+* `nano`
+* `df -h`
+* `du -sh`
+* `ls -lh`
+* `sudo rm`
+
+### 主な演習
+
+1. Apacheの状態とログを調査し、設定ファイルの誤記を特定する
+2. 設定を修正して構文を検証し、Apacheを再起動する
+3. `/var`の容量不足を確認し、大容量ファイルを段階的に特定する
+4. 不要な古いログを削除し、空き容量が回復したことを確認する
+
+### 想定する利用場面
+
+* Linuxシステム管理の導入授業
+* systemdサービス障害の切り分け演習
+* ログを根拠にした原因調査の練習
+* ディスク容量不足への対応演習
+* 30分程度の総合トラブルシューティング演習
+
+---
+
+## 11. Linux 実技試験 PoC
 
 **Repository**
 
@@ -613,6 +732,13 @@ Linuxの起動状態やプロセスを学習します。
 * [linux_network](https://github.com/tksarah/linux_network)
 * [linux_server](https://github.com/tksarah/linux_server)
 
+## 運用・保守教材
+
+バックアップ、復元、障害調査、システム復旧を学習します。
+
+* [linux_backup](https://github.com/tksarah/linux_backup)
+* [linux_system](https://github.com/tksarah/linux_system)
+
 ## 評価・試験教材
 
 実際のLinux環境を利用して、学習成果を評価します。
@@ -626,6 +752,7 @@ Linuxの起動状態やプロセスを学習します。
 * 各教材の詳細な起動方法は、個別リポジトリのREADMEを確認してください。
 * GitHub Pagesが設定されている教材は、ブラウザから直接利用できます。
 * GitHub Pagesが未設定の場合は、各リポジトリをローカルへcloneして実行してください。
+* `linux_system`は固定の公開デモを使用せず、利用時にSitesへ配備して、`LAB_ACCESS_CODE`と`LAB_SESSION_SECRET`を設定してください。
 * ブラウザ内シミュレーターは、実際のLinuxコマンドやOSの挙動を完全に再現するものではありません。
 * コマンドの基本概念や操作の流れを学ぶことを主な目的としています。
 * 実技試験PoCは、Dockerなどを利用した実行環境の構築が必要です。
