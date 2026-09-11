@@ -24,7 +24,7 @@ Linux初学者・専門学校生向けに作成した、ブラウザで体験で
 | サーバー構築  | EL9 Apache 初級ラボ     | dnf、systemctl、journalctl、ss、curl、Apache構築 | [linux_server](https://github.com/tksarah/linux_server)               | [Open](https://tksarah.github.io/linux_server/)        |
 | バックアップ   | Linux Backup Lab    | cp、tar、rsync、dd、cron、復元・検証                | [linux_backup](https://github.com/tksarah/linux_backup)               | [Open](https://tksarah.github.io/linux_backup/)        |
 | 障害対応     | Linuxシステム管理・30分トラブルシュート演習 | Apache起動障害、ログ調査、ディスク容量不足への対応                  | [linux_system](https://github.com/tksarah/linux_system)               | Sitesで立ち上げて利用                                          |
-| 実技試験    | Linux 実技試験 PoC      | SSH、ファイル操作、RPM更新、権限管理、自動採点                | [linux_exam_poc](https://github.com/tksarah/linux_exam_poc)           | 個別環境の構築が必要                                             |
+                                   |
 
 > GitHub Pagesが有効になっていない教材では、デモURLが表示されない場合があります。
 > その場合は、各リポジトリのREADMEに記載された手順でローカル実行してください。
@@ -622,86 +622,6 @@ Linux初心者が、AlmaLinux 9系を模したブラウザ内の仮想端末で�
 
 ---
 
-## 11. Linux 実技試験 PoC
-
-**Repository**
-
-* [tksarah/linux_exam_poc](https://github.com/tksarah/linux_exam_poc)
-
-Linuxの実技試験をブラウザから実施し、学生ごとに独立したLinux環境を用意して、自動採点するための試験ポータルです。
-
-静的なシミュレーターではなく、Docker、Node.js、SQLiteなどを利用して、学生ごとの実際のLinuxコンテナ環境を構築します。
-
-### 学生向け機能
-
-* アクセスコードによるログイン
-* 問題の順番表示
-* 進捗保存
-* ブラウザ内ターミナル
-* SSH接続先情報の表示
-* 制限時間
-* 自動提出
-* 問題別の採点結果表示
-* 採点基準別の確認結果表示
-
-### 講師向け機能
-
-* 学生の手動登録
-* CSVによる学生一括登録
-* 学生の進捗確認
-* 試験環境の状態確認
-* 得点と採点詳細の確認
-* アクセスコードの管理
-* SSHパスワードの管理
-* 試験環境の再構築
-* 再試験
-* 結果CSVの出力
-
-### 試験内容の例
-
-| 問題 | 内容                      | 配点 |
-| -- | ----------------------- | -: |
-| 1  | AlmaLinuxへのSSH接続        | 30 |
-| 2  | ファイルのコピーと削除             | 30 |
-| 3  | RPM更新、所有権・権限修正、アカウント無効化 | 40 |
-
-### システム構成
-
-```text
-Browser
-  └─ Caddy
-      └─ Node.js / Express
-          ├─ SQLite
-          └─ Docker Socket Proxy
-              └─ 学生ごとの専用ネットワーク
-                  ├─ Alpine Linux Client
-                  └─ AlmaLinux 9 Target
-```
-
-### 主な技術要素
-
-* Node.js
-* Express
-* SQLite
-* Docker
-* Docker Compose
-* Caddy
-* WebSocket
-* tmux
-* AlmaLinux
-* Alpine Linux
-
-### 想定する利用場面
-
-* Linux授業の実技試験
-* SSH操作の評価
-* ファイル操作の評価
-* ユーザーと権限管理の評価
-* Linuxサーバー管理能力の確認
-* 学生ごとの独立環境が必要な演習
-
----
-
 # 教材の分類
 
 ## 導入教材
@@ -738,12 +658,6 @@ Linuxの起動状態やプロセスを学習します。
 
 * [linux_backup](https://github.com/tksarah/linux_backup)
 * [linux_system](https://github.com/tksarah/linux_system)
-
-## 評価・試験教材
-
-実際のLinux環境を利用して、学習成果を評価します。
-
-* [linux_exam_poc](https://github.com/tksarah/linux_exam_poc)
 
 ---
 
