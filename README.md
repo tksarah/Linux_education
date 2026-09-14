@@ -23,8 +23,7 @@ Linux初学者・専門学校生向けに作成した、ブラウザで体験で
 | ネットワーク  | Linux Network Lab   | nmcli、IP・DNS設定、疎通確認、障害切り分け                | [linux_network](https://github.com/tksarah/linux_network)             | [Open](https://tksarah.github.io/linux_network/)       |
 | サーバー構築  | EL9 Apache 初級ラボ     | dnf、systemctl、journalctl、ss、curl、Apache構築 | [linux_server](https://github.com/tksarah/linux_server)               | [Open](https://tksarah.github.io/linux_server/)        |
 | バックアップ   | Linux Backup Lab    | cp、tar、rsync、dd、cron、復元・検証                | [linux_backup](https://github.com/tksarah/linux_backup)               | [Open](https://tksarah.github.io/linux_backup/)        |
-| 障害対応     | Linuxシステム管理・30分トラブルシュート演習 | Apache起動障害、ログ調査、ディスク容量不足への対応                  | [linux_system](https://github.com/tksarah/linux_system)               | Sitesで立ち上げて利用                                          |
-                                   |
+| 障害対応     | Linuxシステム管理・30分トラブルシュート演習 | Apache起動障害、ログ調査、ディスク容量不足への対応                  | [linux_system](https://github.com/tksarah/linux_system)               | Sitesで立ち上げて利用                  |
 
 > GitHub Pagesが有効になっていない教材では、デモURLが表示されない場合があります。
 > その場合は、各リポジトリのREADMEに記載された手順でローカル実行してください。
